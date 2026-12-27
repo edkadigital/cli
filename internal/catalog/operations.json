@@ -1,5 +1,5 @@
 {
-  "source_sha": "78f13a7346a260e8e469301fe9071f1cc7d7f2f1",
+  "source_sha": "6b3d696161be00ff6c6a88f6042950019afffc44",
   "confirm_words": [
     "cancel",
     "cleanup-orphaned-nodes",
@@ -6523,7 +6523,7 @@
       "confirm": true
     },
     {
-      "command": "clusters gateway-classes finish-move create",
+      "command": "clusters gateway-classes finish-move",
       "method": "POST",
       "path": "/api/clusters/:id/gateway-classes/:gatewayClass/finish-move",
       "summary": "",
@@ -7374,7 +7374,7 @@
       "confirm": false
     },
     {
-      "command": "clusters nodepools spread create",
+      "command": "clusters nodepools spread",
       "method": "POST",
       "path": "/api/clusters/:id/nodepools/:poolName/spread",
       "summary": "",
