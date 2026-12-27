@@ -1,5 +1,5 @@
 {
-  "source_sha": "24c54623dbd62702a0475c11ba12bccc0ca0f4c9",
+  "source_sha": "78f13a7346a260e8e469301fe9071f1cc7d7f2f1",
   "confirm_words": [
     "cancel",
     "cleanup-orphaned-nodes",
@@ -1212,6 +1212,28 @@
       "method": "POST",
       "path": "/api/clusters/:clusterId/agents/:agentId/profiles/:profileName/update",
       "summary": "Pull and apply the configured distribution for one named profile",
+      "params": [
+        {
+          "name": "clusterId",
+          "flag": "cluster"
+        },
+        {
+          "name": "agentId",
+          "flag": "agent-id"
+        },
+        {
+          "name": "profileName",
+          "flag": "profile-name"
+        }
+      ],
+      "step_up": false,
+      "confirm": false
+    },
+    {
+      "command": "clusters agents profiles webhook-delivery create",
+      "method": "POST",
+      "path": "/api/clusters/:clusterId/agents/:agentId/profiles/:profileName/webhook-delivery",
+      "summary": "",
       "params": [
         {
           "name": "clusterId",
@@ -6455,6 +6477,20 @@
       "confirm": false
     },
     {
+      "command": "clusters floating-ips list",
+      "method": "GET",
+      "path": "/api/clusters/:id/floating-ips",
+      "summary": "",
+      "params": [
+        {
+          "name": "id",
+          "flag": "cluster"
+        }
+      ],
+      "step_up": false,
+      "confirm": false
+    },
+    {
       "command": "clusters gateway-classes create",
       "method": "POST",
       "path": "/api/clusters/:id/gateway-classes",
@@ -6485,6 +6521,24 @@
       ],
       "step_up": false,
       "confirm": true
+    },
+    {
+      "command": "clusters gateway-classes finish-move create",
+      "method": "POST",
+      "path": "/api/clusters/:id/gateway-classes/:gatewayClass/finish-move",
+      "summary": "",
+      "params": [
+        {
+          "name": "id",
+          "flag": "cluster"
+        },
+        {
+          "name": "gatewayClass",
+          "flag": "gateway-class"
+        }
+      ],
+      "step_up": false,
+      "confirm": false
     },
     {
       "command": "clusters gateway-classes update",
@@ -7314,6 +7368,24 @@
         {
           "name": "id",
           "flag": "cluster"
+        }
+      ],
+      "step_up": false,
+      "confirm": false
+    },
+    {
+      "command": "clusters nodepools spread create",
+      "method": "POST",
+      "path": "/api/clusters/:id/nodepools/:poolName/spread",
+      "summary": "",
+      "params": [
+        {
+          "name": "id",
+          "flag": "cluster"
+        },
+        {
+          "name": "poolName",
+          "flag": "pool-name"
         }
       ],
       "step_up": false,
