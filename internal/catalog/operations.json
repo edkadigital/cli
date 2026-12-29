@@ -1,5 +1,5 @@
 {
-  "source_sha": "6b3d696161be00ff6c6a88f6042950019afffc44",
+  "source_sha": "293c971011863bb6a86cdbb0fda79b2a0fbeb9c2",
   "confirm_words": [
     "cancel",
     "cleanup-orphaned-nodes",
@@ -4458,6 +4458,316 @@
       "confirm": true
     },
     {
+      "command": "clusters deployment-prerequisites apps get",
+      "method": "GET",
+      "path": "/api/clusters/:clusterId/deployment-prerequisites/apps/:catalogAppId",
+      "summary": "Check the prerequisites for a catalog app installation",
+      "params": [
+        {
+          "name": "clusterId",
+          "flag": "cluster"
+        },
+        {
+          "name": "catalogAppId",
+          "flag": "catalog-app-id"
+        }
+      ],
+      "step_up": false,
+      "confirm": false
+    },
+    {
+      "command": "clusters deployment-prerequisites gateway create",
+      "method": "POST",
+      "path": "/api/clusters/:id/deployment-prerequisites/gateway",
+      "summary": "Install Envoy Gateway with the reviewed public address and cost",
+      "params": [
+        {
+          "name": "id",
+          "flag": "cluster"
+        }
+      ],
+      "step_up": false,
+      "confirm": true,
+      "body": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "enum": [
+              "hetzner",
+              "aws",
+              "byo"
+            ]
+          },
+          "price": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "currency": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 3
+                  },
+                  "monthlyNet": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "currency",
+                  "monthlyNet"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "entrance": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "exposure_mode": {
+                    "type": "string",
+                    "const": "cloud-load-balancer"
+                  }
+                },
+                "required": [
+                  "exposure_mode"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "exposure_mode": {
+                    "type": "string",
+                    "const": "cluster-nodes"
+                  },
+                  "node_pool_name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 63
+                  },
+                  "floating_ip": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "const": "none"
+                          }
+                        },
+                        "required": [
+                          "source"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "const": "new"
+                          }
+                        },
+                        "required": [
+                          "source"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "const": "existing"
+                          },
+                          "id": {
+                            "type": "integer",
+                            "exclusiveMinimum": 0,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "id"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "exposure_mode",
+                  "node_pool_name",
+                  "floating_ip"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "required": [
+          "provider",
+          "price",
+          "entrance"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "provider": "hetzner",
+            "price": {
+              "currency": "EUR",
+              "monthlyNet": 0
+            },
+            "entrance": {
+              "exposure_mode": "cluster-nodes",
+              "node_pool_name": "web",
+              "floating_ip": {
+                "source": "none"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "command": "clusters deployment-prerequisites gateway get",
+      "method": "GET",
+      "path": "/api/clusters/:id/deployment-prerequisites/gateway",
+      "summary": "Check gateway availability and estimate public access costs",
+      "params": [
+        {
+          "name": "id",
+          "flag": "cluster"
+        }
+      ],
+      "step_up": false,
+      "confirm": false
+    },
+    {
+      "command": "clusters deployment-prerequisites previews list",
+      "method": "GET",
+      "path": "/api/clusters/:clusterId/deployment-prerequisites/previews",
+      "summary": "Check the requirements for pull request previews before deployment",
+      "params": [
+        {
+          "name": "clusterId",
+          "flag": "cluster"
+        }
+      ],
+      "step_up": false,
+      "confirm": false
+    },
+    {
+      "command": "clusters deployment-prerequisites registry create",
+      "method": "POST",
+      "path": "/api/clusters/:clusterId/deployment-prerequisites/registry",
+      "summary": "Install Zot for Git builds with the reviewed storage settings",
+      "params": [
+        {
+          "name": "clusterId",
+          "flag": "cluster"
+        }
+      ],
+      "step_up": false,
+      "confirm": true,
+      "body": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 63,
+            "pattern": "^[a-z]([-a-z0-9]*[a-z0-9])?$"
+          },
+          "namespace": {
+            "type": "string",
+            "maxLength": 63,
+            "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+          },
+          "github_repository_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "storageClass": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "storageSize": {
+            "type": "string",
+            "enum": [
+              "10Gi",
+              "20Gi",
+              "50Gi",
+              "100Gi"
+            ]
+          },
+          "dependencies": {
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "install",
+              "retry"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "namespace",
+          "github_repository_id",
+          "storageClass",
+          "storageSize",
+          "dependencies",
+          "action"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "name": "api",
+            "namespace": "default",
+            "github_repository_id": "11111111-1111-4111-8111-111111111111",
+            "storageClass": "hcloud-volumes",
+            "storageSize": "20Gi",
+            "dependencies": [
+              "cert-manager",
+              "trust-manager"
+            ],
+            "action": "install"
+          }
+        ]
+      }
+    },
+    {
+      "command": "clusters deployment-prerequisites registry get",
+      "method": "GET",
+      "path": "/api/clusters/:clusterId/deployment-prerequisites/registry",
+      "summary": "Check Zot readiness and list the storage and add-ons needed for Git builds",
+      "params": [
+        {
+          "name": "clusterId",
+          "flag": "cluster"
+        }
+      ],
+      "step_up": false,
+      "confirm": false
+    },
+    {
       "command": "clusters deployments check-name get",
       "method": "GET",
       "path": "/api/clusters/:id/deployments/check-name",
@@ -4645,6 +4955,18 @@
                     "value"
                   ]
                 }
+              },
+              "database_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               },
               "env_from_secrets": {
                 "maxItems": 20,
@@ -5638,6 +5960,18 @@
               "type": "string"
             }
           },
+          "database_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "env_from_secrets": {
             "maxItems": 20,
             "type": "array",
@@ -5823,6 +6157,73 @@
       "confirm": false
     },
     {
+      "command": "clusters domains automatic create",
+      "method": "POST",
+      "path": "/api/clusters/:id/domains/automatic",
+      "summary": "Create a public hostname with managed DNS and HTTPS",
+      "params": [
+        {
+          "name": "id",
+          "flag": "cluster"
+        }
+      ],
+      "step_up": false,
+      "confirm": true,
+      "body": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "catalog_app_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 63,
+            "pattern": "^[a-z]([-a-z0-9]*[a-z0-9])?$"
+          },
+          "namespace": {
+            "type": "string",
+            "maxLength": 63,
+            "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+          },
+          "ingress_class": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 63
+          }
+        },
+        "required": [
+          "name",
+          "namespace",
+          "ingress_class"
+        ],
+        "additionalProperties": false,
+        "examples": [
+          {
+            "name": "web",
+            "namespace": "default",
+            "ingress_class": "eg"
+          }
+        ]
+      }
+    },
+    {
+      "command": "clusters domains automatic get",
+      "method": "GET",
+      "path": "/api/clusters/:id/domains/automatic",
+      "summary": "List automatic hostname availability and DNS status",
+      "params": [
+        {
+          "name": "id",
+          "flag": "cluster"
+        }
+      ],
+      "step_up": false,
+      "confirm": false
+    },
+    {
       "command": "clusters domains create",
       "method": "POST",
       "path": "/api/clusters/:id/domains",
@@ -5899,6 +6300,24 @@
         {
           "name": "id",
           "flag": "cluster"
+        }
+      ],
+      "step_up": false,
+      "confirm": false
+    },
+    {
+      "command": "clusters domains routing-dns list",
+      "method": "GET",
+      "path": "/api/clusters/:id/domains/:domainId/routing-dns",
+      "summary": "Check the public DNS records of a managed hostname",
+      "params": [
+        {
+          "name": "id",
+          "flag": "cluster"
+        },
+        {
+          "name": "domainId",
+          "flag": "domain-id"
         }
       ],
       "step_up": false,
@@ -7878,6 +8297,20 @@
       "confirm": false
     },
     {
+      "command": "clusters registries in-cluster retention update",
+      "method": "PATCH",
+      "path": "/api/clusters/:clusterId/registries/in-cluster/retention",
+      "summary": "Set which tags the installed in-cluster registry keeps",
+      "params": [
+        {
+          "name": "clusterId",
+          "flag": "cluster"
+        }
+      ],
+      "step_up": false,
+      "confirm": false
+    },
+    {
       "command": "clusters registries in-cluster storage update",
       "method": "PATCH",
       "path": "/api/clusters/:clusterId/registries/in-cluster/storage",
@@ -9551,6 +9984,20 @@
       "confirm": false
     },
     {
+      "command": "deployments preview-prerequisites list",
+      "method": "GET",
+      "path": "/api/deployments/:id/preview-prerequisites",
+      "summary": "Check pull request preview requirements for an existing Git deployment",
+      "params": [
+        {
+          "name": "id",
+          "flag": "id"
+        }
+      ],
+      "step_up": false,
+      "confirm": false
+    },
+    {
       "command": "deployments previews delete",
       "method": "DELETE",
       "path": "/api/deployments/:id/previews/:prNumber",
@@ -9939,6 +10386,18 @@
                     "value"
                   ]
                 }
+              },
+              "database_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               },
               "env_from_secrets": {
                 "maxItems": 20,

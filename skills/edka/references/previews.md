@@ -77,6 +77,24 @@ Open a preview in the browser.
 Print a preview's URL to stderr and open it in the browser. With --json, or
 without a terminal, the command prints the URL on stdout and opens nothing.
 
+## `edka previews plan [deployment]`
+
+Check the registry, traffic class and wildcard HTTPS for previews.
+
+Check the requirements of a Git deployment's pull request previews without
+enabling them. Uses the selected wildcard and its last certificate check.
+
+Flags:
+
+- `--check`: Exit with 1 when preview setup is incomplete
+
+Examples:
+
+```bash
+edka previews plan api
+edka previews plan --check --json
+```
+
 ## `edka previews status [pr]`
 
 Show a preview, its replicas and pods.

@@ -235,9 +235,10 @@ func (a *App) addPreviews(root *cobra.Command) {
 		}
 		return nil
 	}}
-	a.completes(a.gitDeploymentChoices, list)
+	plan := a.previewPlanCommand()
+	a.completes(a.gitDeploymentChoices, list, plan)
 	diagnose := a.previewDiagnoseCommand()
 	a.completes(a.previewChoices, status, diagnose, logs, open, remove)
-	previews.AddCommand(list, status, diagnose, logs, open, remove)
+	previews.AddCommand(list, plan, status, diagnose, logs, open, remove)
 	root.AddCommand(previews)
 }

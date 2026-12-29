@@ -178,8 +178,9 @@ func (a *App) addApps(root *cobra.Command) {
 	install, options := a.installCommand(), a.optionsCommand()
 	diagnose := a.appDiagnoseCommand()
 	a.completes(a.appChoices(), get, diagnose, logs, uninstall)
-	a.completes(a.catalogAppChoices, install, catalog, options)
-	apps.AddCommand(list, get, diagnose, logs, install, uninstall, catalog, options)
+	plan := a.appPlanCommand()
+	a.completes(a.catalogAppChoices, install, catalog, options, plan)
+	apps.AddCommand(list, plan, get, diagnose, logs, install, uninstall, catalog, options)
 	apps.AddCommand(a.customAppCommands()...)
 	root.AddCommand(apps)
 }
