@@ -1,5 +1,5 @@
 {
-  "source_sha": "293c971011863bb6a86cdbb0fda79b2a0fbeb9c2",
+  "source_sha": "93f4274ccbf03b89bfa7e85bbaf1d71ec2edf0c5",
   "confirm_words": [
     "cancel",
     "cleanup-orphaned-nodes",
@@ -4704,12 +4704,7 @@
           },
           "storageSize": {
             "type": "string",
-            "enum": [
-              "10Gi",
-              "20Gi",
-              "50Gi",
-              "100Gi"
-            ]
+            "pattern": "^[1-9]\\d{0,6}(Mi|Gi|Ti)$"
           },
           "dependencies": {
             "maxItems": 10,

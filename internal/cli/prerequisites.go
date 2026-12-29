@@ -114,7 +114,7 @@ func (a *App) previewPlanCommand() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			return a.readPlan(cmd, "/api/deployments/"+id+"/preview-prerequisites", nil, check)
+			return previewSourceError(deployment.Name, a.readPlan(cmd, "/api/deployments/"+id+"/preview-prerequisites", nil, check))
 		},
 	}
 	plan.Flags().BoolVar(&check, "check", false, "Exit with 1 when preview setup is incomplete")

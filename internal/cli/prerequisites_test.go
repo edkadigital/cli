@@ -51,6 +51,23 @@ func TestPreviewPlan(t *testing.T) {
 	}
 }
 
+func TestPreviewPlanWhenSourceIsMissing(t *testing.T) {
+	for _, test := range []struct{ body, want string }{
+		{`404 {"message":"GitHub deployment not found"}`, "cron is an image deployment"},
+		{`404 {"error":"GitHub deployment not found"}`, "cron is an image deployment"},
+		{`404 {"message":"Cluster not found"}`, "Cluster not found"},
+	} {
+		server, _ := fakeAPI(t, map[string]string{
+			"GET /api/deployments":                          previewFixtures["GET /api/deployments"],
+			"GET /api/deployments/d3/preview-prerequisites": test.body,
+		})
+		out, _, err := execute(t, server.URL, "previews", "plan", "cron", "--json")
+		if err == nil || !strings.Contains(err.Error(), test.want) || out != "" {
+			t.Fatal(out, err)
+		}
+	}
+}
+
 func TestDeploymentPlan(t *testing.T) {
 	server, requests := fakeAPI(t, map[string]string{
 		"GET /api/clusters": `{"data":[{"id":"c1","name":"prod"}]}`,

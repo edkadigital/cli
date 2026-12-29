@@ -61,11 +61,16 @@ func notGit(name string) error {
 // always say which ones Edka builds, so the route's own answer counts too.
 func (a *App) previewRows(ctx context.Context, c *candidate, path string, query url.Values) ([]map[string]any, error) {
 	rows, err := a.objectsQuery(ctx, path, query)
+	return rows, previewSourceError(c.Name, err)
+}
+
+func previewSourceError(name string, err error) error {
 	var refused *api.Error
-	if errors.As(err, &refused) && refused.Status == 404 && refused.Reason == "GitHub deployment not found" {
-		return nil, notGit(c.Name)
+	const missing = "GitHub deployment not found"
+	if errors.As(err, &refused) && refused.Status == 404 && (refused.Reason == missing || refused.Message == missing) {
+		return notGit(name)
 	}
-	return rows, err
+	return err
 }
 
 // previewCandidates lists previews to pick from, by pull request number.
