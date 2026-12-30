@@ -473,7 +473,7 @@ func (a *App) addDomains(root *cobra.Command) {
 		}
 		certificate := report(view)
 		dns, _ := view["dns"].(map[string]any)
-		if delegation, _ := view["delegation"].(map[string]any); text(dns, "state") != "ready" && text(delegation, "record_value") != "" && !viaCloudflare(c.Record) {
+		if delegation, _ := view["delegation"].(map[string]any); text(dns, "state") != "ready" && text(delegation, "record_value") != "" && !viaCloudflare(c.Record) && !byEdka(c.Record) {
 			a.message("Create this record at your DNS provider: %s %s %s", ui.Clean(text(delegation, "record_name")), ui.Clean(first(text(delegation, "record_type"), "CNAME")), ui.Clean(text(delegation, "record_value")))
 		}
 		if wait {
