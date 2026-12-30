@@ -38,6 +38,10 @@ func validationOf(m map[string]any) string {
 // API token, and no CNAME record points the challenge at Edka.
 func viaCloudflare(m map[string]any) bool { return text(m, "dns_provider") == "cloudflare" }
 
+// byEdka says whether a domain is the one Edka gives a gateway. Edka creates
+// all its records.
+func byEdka(m map[string]any) bool { return text(m, "dns_provider") == "edka" }
+
 // challengeName is the name Let's Encrypt reads to validate a domain over DNS.
 func challengeName(m map[string]any) string { return "_acme-challenge." + apexOf(m) }
 
@@ -127,9 +131,12 @@ func (a *App) resolveDomain(ctx context.Context, cmd *cobra.Command, target stri
 // own to the cluster, so a zone with other hosts points only the hostnames the
 // cluster serves. A domain validated through its Cloudflare zone has no
 // validation record to create: a CNAME at the challenge name would block the
-// TXT record cert-manager writes there.
+// TXT record cert-manager writes there. An Edka domain needs no record at all.
 func domainRecords(domain, class, delegation map[string]any) []map[string]any {
 	records := []map[string]any{}
+	if byEdka(domain) {
+		return records
+	}
 	if value := text(delegation, "record_value"); value != "" && !viaCloudflare(domain) {
 		records = append(records, map[string]any{"name": text(delegation, "record_name"), "type": first(text(delegation, "record_type"), "CNAME"), "value": value, "purpose": "certificate", "required": true})
 	}

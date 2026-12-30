@@ -1,5 +1,5 @@
 {
-  "source_sha": "93f4274ccbf03b89bfa7e85bbaf1d71ec2edf0c5",
+  "source_sha": "c55000585b23c7d76f2d6167596ecb938581e0fc",
   "confirm_words": [
     "cancel",
     "cleanup-orphaned-nodes",
@@ -4963,6 +4963,19 @@
                   }
                 ]
               },
+              "database_client": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "node-postgres"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
               "env_from_secrets": {
                 "maxItems": 20,
                 "type": "array",
@@ -5967,6 +5980,19 @@
               }
             ]
           },
+          "database_client": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "node-postgres"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "env_from_secrets": {
             "maxItems": 20,
             "type": "array",
@@ -6155,7 +6181,7 @@
       "command": "clusters domains automatic create",
       "method": "POST",
       "path": "/api/clusters/:id/domains/automatic",
-      "summary": "Create a public hostname with managed DNS and HTTPS",
+      "summary": "Enable the Edka domain of a public gateway, with its DNS and HTTPS",
       "params": [
         {
           "name": "id",
@@ -6168,21 +6194,6 @@
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
-          "catalog_app_id": {
-            "type": "string",
-            "format": "uuid",
-            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
-          },
-          "name": {
-            "type": "string",
-            "maxLength": 63,
-            "pattern": "^[a-z]([-a-z0-9]*[a-z0-9])?$"
-          },
-          "namespace": {
-            "type": "string",
-            "maxLength": 63,
-            "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
-          },
           "ingress_class": {
             "type": "string",
             "minLength": 1,
@@ -6190,15 +6201,11 @@
           }
         },
         "required": [
-          "name",
-          "namespace",
           "ingress_class"
         ],
         "additionalProperties": false,
         "examples": [
           {
-            "name": "web",
-            "namespace": "default",
             "ingress_class": "eg"
           }
         ]
@@ -6208,7 +6215,7 @@
       "command": "clusters domains automatic get",
       "method": "GET",
       "path": "/api/clusters/:id/domains/automatic",
-      "summary": "List automatic hostname availability and DNS status",
+      "summary": "Show what Edka addresses end in and the DNS status of the cluster's Edka domains",
       "params": [
         {
           "name": "id",
@@ -10388,6 +10395,19 @@
                     "type": "string",
                     "format": "uuid",
                     "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "database_client": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "node-postgres"
+                    ]
                   },
                   {
                     "type": "null"

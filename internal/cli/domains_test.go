@@ -429,6 +429,18 @@ func TestDomainGetShowsTheCloudflareZone(t *testing.T) {
 	}
 }
 
+func TestDomainGetAsksForNoRecordOnAnEdkaDomain(t *testing.T) {
+	domain := map[string]any{"domain": "*.k7m2qx4p.example.net", "is_wildcard": true, "dns_provider": "edka"}
+	class := map[string]any{"load_balancer_ips": []any{"192.0.2.1"}}
+	if records := domainRecords(domain, class, nil); len(records) != 0 {
+		t.Fatalf("records = %v", records)
+	}
+	domain["dns_provider"] = nil
+	if records := domainRecords(domain, class, nil); len(records) != 1 {
+		t.Fatalf("records of a connected domain = %v", records)
+	}
+}
+
 func TestDomainAddWithACloudflareToken(t *testing.T) {
 	// CLOUDFLARE_API_TOKEN belongs to wrangler and Terraform, and is never read.
 	t.Setenv("EDKA_CLOUDFLARE_API_TOKEN", "")
