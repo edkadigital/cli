@@ -429,6 +429,31 @@ func TestDomainGetShowsTheCloudflareZone(t *testing.T) {
 	}
 }
 
+func TestDomainVerifyAsksForNoRecordOnAnEdkaDomain(t *testing.T) {
+	domain := `{"id":"e1","cluster_id":"c1","domain":"*.k7m2qx4p.example.net","ingress_class":"eg","is_wildcard":true,"include_apex":false,"validation_method":"dns-01","dns_provider":"edka"}`
+	pending := tlsView(domain, `{"record_name":"_acme-challenge.k7m2qx4p.example.net","record_type":"CNAME","record_value":"abc123.acme.example.org"}`, missingStatus, `{"state":"pending","message":"DNS verification is running."}`)
+	_, base := domainAPI(t, map[string][]string{
+		"GET /api/clusters/c1/domains":                  {`{"success":true,"data":[` + domain + `]}`},
+		"POST /api/clusters/c1/domains/e1/wildcard-tls": {pending},
+	})
+	_, errOut, err := execute(t, base, "domains", "verify", "*.k7m2qx4p.example.net")
+	if err != nil || strings.Contains(errOut, "Create this record") || !strings.Contains(errOut, "Edka keeps checking") {
+		t.Fatal(errOut, err)
+	}
+}
+
+func TestDomainGetAsksForNoRecordOnAnEdkaDomain(t *testing.T) {
+	domain := map[string]any{"domain": "*.k7m2qx4p.example.net", "is_wildcard": true, "dns_provider": "edka"}
+	class := map[string]any{"load_balancer_ips": []any{"192.0.2.1"}}
+	if records := domainRecords(domain, class, nil); len(records) != 0 {
+		t.Fatalf("records = %v", records)
+	}
+	domain["dns_provider"] = nil
+	if records := domainRecords(domain, class, nil); len(records) != 1 {
+		t.Fatalf("records of a connected domain = %v", records)
+	}
+}
+
 func TestDomainAddWithACloudflareToken(t *testing.T) {
 	// CLOUDFLARE_API_TOKEN belongs to wrangler and Terraform, and is never read.
 	t.Setenv("EDKA_CLOUDFLARE_API_TOKEN", "")
