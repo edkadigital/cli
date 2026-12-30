@@ -271,6 +271,7 @@ Install and manage apps, and publish and share your own.
 - `edka apps list`: List installed apps
 - `edka apps logs [app]`: Read an app's logs; follow with --follow
 - `edka apps options <app> <setting>`: List the choices for an app setting
+- `edka apps plan <app>`: Check a catalog app's installation requirements
 - `edka apps publish [directory]`: Publish a custom app to your organization's catalog
 - `edka apps share <directory or app>`: Offer a custom app to the community catalog
 - `edka apps uninstall <app>`: Uninstall an app from its cluster
@@ -339,6 +340,7 @@ Inspect and manage deployments.
 - `edka deployments get [deployment]`: Show a deployment's configuration
 - `edka deployments list`: List deployments
 - `edka deployments logs [deployment]`: Read deployment logs; follow with --follow
+- `edka deployments plan <gateway|registry>`: Inspect the public gateway or in-cluster build registry
 - `edka deployments restart [deployment]`: Restart a deployment's pods
 - `edka deployments revisions [deployment]`: List revisions to roll back to
 - `edka deployments rollback [deployment]`: Restore a previous deployment revision
@@ -381,6 +383,7 @@ List, inspect and delete pull request previews.
 - `edka previews list [deployment]`: List a deployment's previews
 - `edka previews logs [pr]`: Read a preview's logs; follow with --follow
 - `edka previews open [pr]`: Open a preview in the browser
+- `edka previews plan [deployment]`: Check the registry, traffic class and wildcard HTTPS for previews
 - `edka previews status [pr]`: Show a preview, its replicas and pods
 
 Flags and examples: [references/previews.md](references/previews.md)

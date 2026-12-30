@@ -195,6 +195,26 @@ edka apps options umami postgres_instance
 edka apps options umami postgres_database --set postgres_instance=postgres --json
 ```
 
+## `edka apps plan <app>`
+
+Check a catalog app's installation requirements.
+
+Check add-ons and required database installations without installing anything.
+Use --ingress-class to include a traffic class and its domains. Add-ons marked
+install are handled by apps install. The plan does not validate app settings.
+
+Flags:
+
+- `--check`: Exit with 1 when setup is required before installation
+- `--ingress-class string`: Include the named traffic class and domains
+
+Examples:
+
+```bash
+edka apps plan umami --cluster production
+edka apps plan n8n --ingress-class eg --check --json
+```
+
 ## `edka apps publish [directory]`
 
 Publish a custom app to your organization's catalog.

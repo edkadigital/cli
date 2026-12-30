@@ -113,6 +113,25 @@ edka deployments list --all --json
 
 Same as `edka logs`.
 
+## `edka deployments plan <gateway|registry>`
+
+Inspect the public gateway or in-cluster build registry.
+
+Read setup requirements for Envoy Gateway or Zot in the selected cluster.
+This does not provision infrastructure. Use --json to see storage choices,
+address prices and the other fields returned by the API.
+
+Flags:
+
+- `--check`: Exit with 1 unless the component is ready
+
+Examples:
+
+```bash
+edka deployments plan gateway --cluster production
+edka deployments plan registry --check --json
+```
+
 ## `edka deployments restart [deployment]`
 
 Same as `edka restart`.

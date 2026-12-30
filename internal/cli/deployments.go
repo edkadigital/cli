@@ -216,6 +216,6 @@ func (a *App) addDeployments(root *cobra.Command) {
 	}}
 	logs := a.logsCommand("logs [deployment]", "Read deployment logs; follow with --follow", a.deploymentLogs)
 	a.completes(a.deploymentChoices, get, status, logs, revisions, remove)
-	deployments.AddCommand(list, a.createCommand(), get, status, a.diagnoseCommand(false), logs, revisions, a.envCommand(), a.lifecycleCommand("restart"), a.lifecycleCommand("scale"), a.lifecycleCommand("rollback"), a.buildCommand(), remove)
+	deployments.AddCommand(list, a.deploymentPlanCommand(), a.createCommand(), get, status, a.diagnoseCommand(false), logs, revisions, a.envCommand(), a.lifecycleCommand("restart"), a.lifecycleCommand("scale"), a.lifecycleCommand("rollback"), a.buildCommand(), remove)
 	root.AddCommand(deployments)
 }
